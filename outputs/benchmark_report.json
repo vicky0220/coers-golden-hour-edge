@@ -1,0 +1,2573 @@
+{
+  "backend": "TensorRT-11.4.1.31-Native",
+  "vlm_model": "gemini-3.8-flash (video@2.0fps HIGH-RES LOW)",
+  "edge_threshold": 0.42,
+  "total_clips": 23,
+  "telemetry": {
+    "mean_edge_infer_ms": 18.42,
+    "effective_edge_fps": 54.3,
+    "vlm_calls_made": 23,
+    "mean_vlm_latency_ms": 10714.3
+  },
+  "ablation": {
+    "stage1_edge_only_crash": {
+      "tp": 17,
+      "fp": 6,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.739,
+      "recall": 1.0,
+      "f1": 0.85,
+      "fpr": 1.0,
+      "accuracy": 0.739
+    },
+    "stage1_plus_stage2_crash": {
+      "tp": 14,
+      "fp": 0,
+      "tn": 6,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.824,
+      "f1": 0.903,
+      "fpr": 0.0,
+      "accuracy": 0.87
+    },
+    "stage1_plus_stage2_ambulance_dispatch": {
+      "tp": 10,
+      "fp": 0,
+      "tn": 9,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.714,
+      "f1": 0.833,
+      "fpr": 0.0,
+      "accuracy": 0.826
+    },
+    "exact_4tier_accuracy": 0.696,
+    "p3_walkaway_108_suppression": "3/3"
+  },
+  "confusion_matrix": {
+    "P1_CRITICAL": {
+      "P1_CRITICAL": 5,
+      "P2_SEVERE": 2,
+      "P3_MINOR": 0,
+      "P0_FALSE_ALARM": 1
+    },
+    "P2_SEVERE": {
+      "P1_CRITICAL": 1,
+      "P2_SEVERE": 2,
+      "P3_MINOR": 1,
+      "P0_FALSE_ALARM": 2
+    },
+    "P3_MINOR": {
+      "P1_CRITICAL": 0,
+      "P2_SEVERE": 0,
+      "P3_MINOR": 3,
+      "P0_FALSE_ALARM": 0
+    },
+    "P0_FALSE_ALARM": {
+      "P1_CRITICAL": 0,
+      "P2_SEVERE": 0,
+      "P3_MINOR": 0,
+      "P0_FALSE_ALARM": 6
+    }
+  },
+  "rule02_stratified": {
+    "day": {
+      "count": 14,
+      "edge_triggers": 14,
+      "crash_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 6,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857,
+        "fpr": 0.0,
+        "accuracy": 0.857
+      },
+      "ambulance_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 8,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "fpr": 0.0,
+        "accuracy": 0.857
+      }
+    },
+    "night": {
+      "count": 4,
+      "edge_triggers": 4,
+      "crash_metrics": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857,
+        "fpr": 0.0,
+        "accuracy": 0.75
+      },
+      "ambulance_metrics": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.667,
+        "fpr": 0.0,
+        "accuracy": 0.5
+      }
+    },
+    "rain": {
+      "count": 1,
+      "edge_triggers": 1,
+      "crash_metrics": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0
+      },
+      "ambulance_metrics": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0
+      }
+    },
+    "rural": {
+      "count": 4,
+      "edge_triggers": 4,
+      "crash_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0
+      },
+      "ambulance_metrics": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "A01_rural_occluded",
+      "condition": "rural",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 14,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A01_rural_occluded.mp4",
+        "duration_s": 35.07,
+        "frames_sampled": 263,
+        "mean_infer_ms": 21.09,
+        "effective_edge_fps": 47.4,
+        "wall_scan_s": 14.24,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 8.71,
+        "peak_score": 0.791,
+        "peak_time_s": 14.13,
+        "first_trigger_s": 2.4,
+        "peak_reason": "spin_snap(car#27) + flow_chaos(0,3)=4.74 | persist=1.37x",
+        "peak_roi": [
+          274.9449768066406,
+          35.601924896240234,
+          320.92266845703125,
+          75.83219146728516
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.98,
+        "crash_timestamp_s": 14.5,
+        "edar_accident_type": "Hit from back",
+        "vehicles_involved": [
+          "Car/SUV",
+          "Motorcycle/2W"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "victim_immobile_or_trapped",
+        "estimated_victims_down": 1,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "A dark SUV impacts a two-wheeler from behind at speed with dust/debris scattered across the road. The rider remains down and motionless on the opposite roadside while bystanders and vehicle occupants urgently rush to provide assistance.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 0.98,
+        "vlm_latency_ms": 4478.0
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231549-07D6",
+        "timestamp_ist": "2026-12-19T23:15:49.533340+05:30",
+        "clip_id": "A01_rural_occluded",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-19",
+          "location": "NH-48 Sriperumbudur - Thandalam Stretch",
+          "lat": 13.0082,
+          "lon": 79.9874
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.98,
+          "reasoning": "A dark SUV impacts a two-wheeler from behind at speed with dust/debris scattered across the road. The rider remains down and motionless on the opposite roadside while bystanders and vehicle occupants urgently rush to provide assistance."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from back",
+          "vehicles_involved": [
+            "Car/SUV",
+            "Motorcycle/2W"
+          ],
+          "estimated_victims_down": 1,
+          "fire_or_smoke": false,
+          "aftermath_status": "victim_immobile_or_trapped",
+          "road_condition_tag": "rural",
+          "gps_lat": 13.0082,
+          "gps_lon": 79.9874
+        },
+        "hospital_routing": {
+          "id": "TN-02",
+          "name": "Saveetha Medical College Emergency",
+          "corridor": "NH-48 Thandalam",
+          "lat": 13.0258,
+          "lon": 80.0159,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 3.66,
+          "estimated_ambulance_eta_min": 8
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 21.09,
+          "vlm_latency_ms": 4478.0,
+          "detection_to_dispatch_s": 9.0,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A03_zebra_2w_down",
+      "condition": "day",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 4,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A03_zebra_2w_down.mp4",
+        "duration_s": 22.04,
+        "frames_sampled": 138,
+        "mean_infer_ms": 20.99,
+        "effective_edge_fps": 47.7,
+        "wall_scan_s": 8.59,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 5.34,
+        "peak_score": 0.699,
+        "peak_time_s": 4.0,
+        "first_trigger_s": 0.96,
+        "peak_reason": "spin_snap(motorcycle#21) + flow_chaos(3,0)=1.65 | persist=1.55x",
+        "peak_roi": [
+          587.3876953125,
+          466.0950927734375,
+          743.4990234375,
+          615.3052978515625
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P2_SEVERE",
+        "confidence": 0.94,
+        "crash_timestamp_s": 4.0,
+        "edar_accident_type": "Hit from side",
+        "vehicles_involved": [
+          "Motorcycle/2W",
+          "Car/SUV"
+        ],
+        "impact_severity": "moderate",
+        "aftermath_status": "damaged_lane_blocked_ambulatory",
+        "estimated_victims_down": 1,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_BLS_POLICE",
+        "reasoning": "A white hatchback collides with a two-wheeler at the junction around 04.0s, throwing the rider and motorcycle onto the road. The fallen rider requires assistance from bystanders to stand while the damaged motorcycle blocks the traffic lane.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 5.72,
+        "vlm_latency_ms": 7134.8
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231605-8041",
+        "timestamp_ist": "2026-12-19T23:16:05.679622+05:30",
+        "clip_id": "A03_zebra_2w_down",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P2_SEVERE",
+          "recommended_response": "DISPATCH_108_BLS_POLICE",
+          "ambulance_dispatched": true,
+          "confidence": 0.94,
+          "reasoning": "A white hatchback collides with a two-wheeler at the junction around 04.0s, throwing the rider and motorcycle onto the road. The fallen rider requires assistance from bystanders to stand while the damaged motorcycle blocks the traffic lane."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from side",
+          "vehicles_involved": [
+            "Motorcycle/2W",
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 1,
+          "fire_or_smoke": false,
+          "aftermath_status": "damaged_lane_blocked_ambulatory",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 1.61,
+          "estimated_ambulance_eta_min": 5
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 20.99,
+          "vlm_latency_ms": 7134.8,
+          "detection_to_dispatch_s": 11.7,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A11_polo_pillar",
+      "condition": "day",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 12,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A11_polo_pillar.mp4",
+        "duration_s": 33.04,
+        "frames_sampled": 207,
+        "mean_infer_ms": 16.72,
+        "effective_edge_fps": 59.8,
+        "wall_scan_s": 11.39,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 9.86,
+        "peak_score": 0.811,
+        "peak_time_s": 10.08,
+        "first_trigger_s": 2.88,
+        "peak_reason": "flow_chaos(2,2)=6.43 | persist=1.55x",
+        "peak_roi": [
+          352.0,
+          297.0,
+          714.6666666666667,
+          603.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.98,
+        "crash_timestamp_s": 1.5,
+        "edar_accident_type": "Hit from back",
+        "vehicles_involved": [
+          "Motorcycle/2W",
+          "Car/SUV"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "victim_immobile_or_trapped",
+        "estimated_victims_down": 1,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "A speeding white hatchback collides violently with a two-wheeler rider on the road, ejecting the rider who slides across the ground and remains seated/immobile on the roadside dirt while bystanders rush over.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 2.56,
+        "vlm_latency_ms": 4640.2
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231622-77E9",
+        "timestamp_ist": "2026-12-19T23:16:22.140649+05:30",
+        "clip_id": "A11_polo_pillar",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.98,
+          "reasoning": "A speeding white hatchback collides violently with a two-wheeler rider on the road, ejecting the rider who slides across the ground and remains seated/immobile on the roadside dirt while bystanders rush over."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from back",
+          "vehicles_involved": [
+            "Motorcycle/2W",
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 1,
+          "fire_or_smoke": false,
+          "aftermath_status": "victim_immobile_or_trapped",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 1.61,
+          "estimated_ambulance_eta_min": 5
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 16.72,
+          "vlm_latency_ms": 4640.2,
+          "detection_to_dispatch_s": 9.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A13_rain_aramghar",
+      "condition": "rain",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 4,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A13_rain_aramghar.mp4",
+        "duration_s": 13.2,
+        "frames_sampled": 83,
+        "mean_infer_ms": 15.52,
+        "effective_edge_fps": 64.4,
+        "wall_scan_s": 3.89,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.7,
+        "peak_score": 0.77,
+        "peak_time_s": 2.08,
+        "first_trigger_s": 0.96,
+        "peak_reason": "flow_chaos(1,4)=5.08 | persist=1.55x",
+        "peak_roi": [
+          389.3333333333333,
+          57.2,
+          570.6666666666666,
+          206.8
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P2_SEVERE",
+        "confidence": 0.94,
+        "crash_timestamp_s": 3.0,
+        "edar_accident_type": "Hit from side",
+        "vehicles_involved": [
+          "Truck/HGV",
+          "Car/SUV"
+        ],
+        "impact_severity": "moderate",
+        "aftermath_status": "damaged_lane_blocked_ambulatory",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_BLS_POLICE",
+        "reasoning": "A large truck crossing a wet intersection collides with/sideswipes a light commercial/pickup truck at around 00:03.000, causing the pickup to slide and become immobilized across lanes.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 0.23,
+        "vlm_latency_ms": 8397.5
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231634-64BE",
+        "timestamp_ist": "2026-12-19T23:16:34.799135+05:30",
+        "clip_id": "A13_rain_aramghar",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-07",
+          "location": "NH-48 Guindy - Kathipara Wet Junction",
+          "lat": 13.0074,
+          "lon": 80.2063
+        },
+        "triage": {
+          "severity_tier": "P2_SEVERE",
+          "recommended_response": "DISPATCH_108_BLS_POLICE",
+          "ambulance_dispatched": true,
+          "confidence": 0.94,
+          "reasoning": "A large truck crossing a wet intersection collides with/sideswipes a light commercial/pickup truck at around 00:03.000, causing the pickup to slide and become immobilized across lanes."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from side",
+          "vehicles_involved": [
+            "Truck/HGV",
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "damaged_lane_blocked_ambulatory",
+          "road_condition_tag": "rain",
+          "gps_lat": 13.0074,
+          "gps_lon": 80.2063
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 7.82,
+          "estimated_ambulance_eta_min": 16
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 15.52,
+          "vlm_latency_ms": 8397.5,
+          "detection_to_dispatch_s": 12.9,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A15_dawn_crush",
+      "condition": "day",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 9,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A15_dawn_crush.mp4",
+        "duration_s": 35.0,
+        "frames_sampled": 210,
+        "mean_infer_ms": 16.11,
+        "effective_edge_fps": 62.1,
+        "wall_scan_s": 11.99,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.26,
+        "peak_score": 0.759,
+        "peak_time_s": 13.17,
+        "first_trigger_s": 9.67,
+        "peak_reason": "flow_chaos(3,2)=5.17 | persist=1.55x",
+        "peak_roi": [
+          352.0,
+          477.0,
+          714.6666666666667,
+          720.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.98,
+        "crash_timestamp_s": 10.8,
+        "edar_accident_type": "Head-on collision",
+        "vehicles_involved": [
+          "Car/SUV"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "victim_immobile_or_trapped",
+        "estimated_victims_down": 2,
+        "fire_or_smoke_detected": true,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "A white hatchback loses control while cornering and collides head-on at high speed with an oncoming silver vehicle at 00:10.8, generating heavy smoke/steam, extensive front crush damage, and leaving the vehicles disabled across the road.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 5.14,
+        "vlm_latency_ms": 7538.0
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231654-3BA4",
+        "timestamp_ist": "2026-12-19T23:16:54.717991+05:30",
+        "clip_id": "A15_dawn_crush",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.98,
+          "reasoning": "A white hatchback loses control while cornering and collides head-on at high speed with an oncoming silver vehicle at 00:10.8, generating heavy smoke/steam, extensive front crush damage, and leaving the vehicles disabled across the road."
+        },
+        "edar_prefill": {
+          "accident_type": "Head-on collision",
+          "vehicles_involved": [
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 2,
+          "fire_or_smoke": true,
+          "aftermath_status": "victim_immobile_or_trapped",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 1.61,
+          "estimated_ambulance_eta_min": 5
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 16.11,
+          "vlm_latency_ms": 7538.0,
+          "detection_to_dispatch_s": 12.1,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A18_night_wrongway",
+      "condition": "night",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 9,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A18_night_wrongway.mp4",
+        "duration_s": 22.0,
+        "frames_sampled": 132,
+        "mean_infer_ms": 16.66,
+        "effective_edge_fps": 60.0,
+        "wall_scan_s": 6.96,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.68,
+        "peak_score": 0.77,
+        "peak_time_s": 6.0,
+        "first_trigger_s": 4.5,
+        "peak_reason": "flow_chaos(3,5)=5.50 | persist=1.55x",
+        "peak_roi": [
+          660.3000000000001,
+          318.0,
+          852.0,
+          480.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.98,
+        "crash_timestamp_s": 8.5,
+        "edar_accident_type": "Hit from back",
+        "vehicles_involved": [
+          "Car/SUV"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "fire_or_severe_crush",
+        "estimated_victims_down": 1,
+        "fire_or_smoke_detected": true,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "High-speed rear-end collision on highway resulting in heavy vehicle destruction, an active engine compartment fire with thick smoke, and officers urgently responding to the trapped vehicle occupants.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 3.82,
+        "vlm_latency_ms": 3226.4
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231705-1C1A",
+        "timestamp_ist": "2026-12-19T23:17:05.279253+05:30",
+        "clip_id": "A18_night_wrongway",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-11",
+          "location": "NH-48 Poonamallee Outer Ring Rd, Chennai",
+          "lat": 13.0472,
+          "lon": 80.0954
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.98,
+          "reasoning": "High-speed rear-end collision on highway resulting in heavy vehicle destruction, an active engine compartment fire with thick smoke, and officers urgently responding to the trapped vehicle occupants."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from back",
+          "vehicles_involved": [
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 1,
+          "fire_or_smoke": true,
+          "aftermath_status": "fire_or_severe_crush",
+          "road_condition_tag": "night",
+          "gps_lat": 13.0472,
+          "gps_lon": 80.0954
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 5.12,
+          "estimated_ambulance_eta_min": 11
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 16.66,
+          "vlm_latency_ms": 3226.4,
+          "detection_to_dispatch_s": 7.7,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A19_rural_2w_hero",
+      "condition": "rural",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 12,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A19_rural_2w_hero.mp4",
+        "duration_s": 22.07,
+        "frames_sampled": 147,
+        "mean_infer_ms": 17.76,
+        "effective_edge_fps": 56.3,
+        "wall_scan_s": 7.57,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.18,
+        "peak_score": 0.757,
+        "peak_time_s": 14.41,
+        "first_trigger_s": 1.05,
+        "peak_reason": "flow_chaos(3,1)=5.28 | persist=1.36x",
+        "peak_roi": [
+          91.86666666666667,
+          318.0,
+          332.1333333333334,
+          480.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.98,
+        "crash_timestamp_s": 12.5,
+        "edar_accident_type": "Head-on collision",
+        "vehicles_involved": [
+          "Motorcycle/2W"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "victim_immobile_or_trapped",
+        "estimated_victims_down": 2,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "A high-speed head-on collision occurs between two motorcycles around 12.5s, violently throwing riders onto the tarmac amidst a large dust and debris cloud. Multiple victims remain seated or lying injured on the roadway unable to independently get up, requiring urgent emergency medical response.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 1.32,
+        "vlm_latency_ms": 5676.3
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231718-14AA",
+        "timestamp_ist": "2026-12-19T23:17:18.927746+05:30",
+        "clip_id": "A19_rural_2w_hero",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-19",
+          "location": "NH-48 Sriperumbudur - Thandalam Stretch",
+          "lat": 13.0082,
+          "lon": 79.9874
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.98,
+          "reasoning": "A high-speed head-on collision occurs between two motorcycles around 12.5s, violently throwing riders onto the tarmac amidst a large dust and debris cloud. Multiple victims remain seated or lying injured on the roadway unable to independently get up, requiring urgent emergency medical response."
+        },
+        "edar_prefill": {
+          "accident_type": "Head-on collision",
+          "vehicles_involved": [
+            "Motorcycle/2W"
+          ],
+          "estimated_victims_down": 2,
+          "fire_or_smoke": false,
+          "aftermath_status": "victim_immobile_or_trapped",
+          "road_condition_tag": "rural",
+          "gps_lat": 13.0082,
+          "gps_lon": 79.9874
+        },
+        "hospital_routing": {
+          "id": "TN-02",
+          "name": "Saveetha Medical College Emergency",
+          "corridor": "NH-48 Thandalam",
+          "lat": 13.0258,
+          "lon": 80.0159,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 3.66,
+          "estimated_ambulance_eta_min": 8
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 17.76,
+          "vlm_latency_ms": 5676.3,
+          "detection_to_dispatch_s": 10.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A20_night_ir_pillar",
+      "condition": "night",
+      "ground_truth_tier": "P1_CRITICAL",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 9,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A20_night_ir_pillar.mp4",
+        "duration_s": 19.98,
+        "frames_sampled": 120,
+        "mean_infer_ms": 14.64,
+        "effective_edge_fps": 68.3,
+        "wall_scan_s": 5.36,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 6.32,
+        "peak_score": 0.733,
+        "peak_time_s": 8.66,
+        "first_trigger_s": 7.99,
+        "peak_reason": "flow_chaos(0,2)=7.24 | persist=1.08x",
+        "peak_roi": [
+          176.0,
+          0.0,
+          357.33333333333337,
+          118.80000000000001
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Distant vehicles pass on the adjacent road without collision, skid, or incident. No crash occurred anywhere in the surveillance frame.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 0.22,
+        "vlm_latency_ms": 5134.2
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231729-34A8",
+        "timestamp_ist": "2026-12-19T23:17:29.797877+05:30",
+        "clip_id": "A20_night_ir_pillar",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-11",
+          "location": "NH-48 Poonamallee Outer Ring Rd, Chennai",
+          "lat": 13.0472,
+          "lon": 80.0954
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "Distant vehicles pass on the adjacent road without collision, skid, or incident. No crash occurred anywhere in the surveillance frame."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "night",
+          "gps_lat": 13.0472,
+          "gps_lon": 80.0954
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 14.64,
+          "vlm_latency_ms": 5134.2,
+          "detection_to_dispatch_s": 9.6,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A02_bus_clutter",
+      "condition": "day",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 8,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A02_bus_clutter.mp4",
+        "duration_s": 34.04,
+        "frames_sampled": 213,
+        "mean_infer_ms": 20.86,
+        "effective_edge_fps": 47.9,
+        "wall_scan_s": 12.8,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 8.79,
+        "peak_score": 0.793,
+        "peak_time_s": 1.12,
+        "first_trigger_s": 0.96,
+        "peak_reason": "spin_snap(auto-rickshaw#5) + flow_chaos(3,5)=5.20 | persist=1.55x",
+        "peak_roi": [
+          1125.384033203125,
+          271.3099365234375,
+          1279.0,
+          445.6162109375
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Standard urban Indian traffic junction activity with auto-rickshaws, two-wheelers, and pedestrians navigating normally. No physical impact, vehicle collision, skid, or crash aftermath occurred.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 9.48,
+        "vlm_latency_ms": 8256.0
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231751-74FD",
+        "timestamp_ist": "2026-12-19T23:17:51.278911+05:30",
+        "clip_id": "A02_bus_clutter",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "Standard urban Indian traffic junction activity with auto-rickshaws, two-wheelers, and pedestrians navigating normally. No physical impact, vehicle collision, skid, or crash aftermath occurred."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 20.86,
+          "vlm_latency_ms": 8256.0,
+          "detection_to_dispatch_s": 12.8,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A05_truck_spin",
+      "condition": "day",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 8,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A05_truck_spin.mp4",
+        "duration_s": 19.04,
+        "frames_sampled": 119,
+        "mean_infer_ms": 20.73,
+        "effective_edge_fps": 48.2,
+        "wall_scan_s": 7.16,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 4.42,
+        "peak_score": 0.658,
+        "peak_time_s": 1.76,
+        "first_trigger_s": 0.96,
+        "peak_reason": "spin_snap(auto-rickshaw#26) + flow_chaos(3,1)=1.44 | persist=1.55x",
+        "peak_roi": [
+          633.73193359375,
+          625.6388549804688,
+          719.737548828125,
+          719.0
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.96,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Standard urban traffic flow along the roadway with auto-rickshaws, cars, trucks, and two-wheelers moving without any collision or incident.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 4.25,
+        "vlm_latency_ms": 5544.9
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231804-84AC",
+        "timestamp_ist": "2026-12-19T23:18:04.418283+05:30",
+        "clip_id": "A05_truck_spin",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.96,
+          "reasoning": "Standard urban traffic flow along the roadway with auto-rickshaws, cars, trucks, and two-wheelers moving without any collision or incident."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 20.73,
+          "vlm_latency_ms": 5544.9,
+          "detection_to_dispatch_s": 10.1,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A06_rural_distant",
+      "condition": "rural",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 13,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A06_rural_distant.mp4",
+        "duration_s": 30.04,
+        "frames_sampled": 188,
+        "mean_infer_ms": 16.56,
+        "effective_edge_fps": 60.4,
+        "wall_scan_s": 9.05,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.88,
+        "peak_score": 0.774,
+        "peak_time_s": 10.56,
+        "first_trigger_s": 10.24,
+        "peak_reason": "flow_chaos(1,0)=10.36 | persist=0.81x",
+        "peak_roi": [
+          0.0,
+          58.5,
+          143.55,
+          211.5
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P1_CRITICAL",
+        "confidence": 0.96,
+        "crash_timestamp_s": 13.5,
+        "edar_accident_type": "Run off road",
+        "vehicles_involved": [
+          "Car/SUV"
+        ],
+        "impact_severity": "high",
+        "aftermath_status": "victim_immobile_or_trapped",
+        "estimated_victims_down": 1,
+        "fire_or_smoke_detected": true,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+        "reasoning": "A white car traveling at high speed loses control on the curve at 00:13.5, spins out, rolls/crashes violently into the roadside embankment with a large dust plume, and overturns. Multiple nearby witnesses and auto drivers immediately stop and sprint toward the crashed vehicle to render aid.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 0.97,
+        "vlm_latency_ms": 6223.9
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231820-1E44",
+        "timestamp_ist": "2026-12-19T23:18:20.091621+05:30",
+        "clip_id": "A06_rural_distant",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-19",
+          "location": "NH-48 Sriperumbudur - Thandalam Stretch",
+          "lat": 13.0082,
+          "lon": 79.9874
+        },
+        "triage": {
+          "severity_tier": "P1_CRITICAL",
+          "recommended_response": "DISPATCH_108_ALS_TRAUMA",
+          "ambulance_dispatched": true,
+          "confidence": 0.96,
+          "reasoning": "A white car traveling at high speed loses control on the curve at 00:13.5, spins out, rolls/crashes violently into the roadside embankment with a large dust plume, and overturns. Multiple nearby witnesses and auto drivers immediately stop and sprint toward the crashed vehicle to render aid."
+        },
+        "edar_prefill": {
+          "accident_type": "Run off road",
+          "vehicles_involved": [
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 1,
+          "fire_or_smoke": true,
+          "aftermath_status": "victim_immobile_or_trapped",
+          "road_condition_tag": "rural",
+          "gps_lat": 13.0082,
+          "gps_lon": 79.9874
+        },
+        "hospital_routing": {
+          "id": "TN-02",
+          "name": "Saveetha Medical College Emergency",
+          "corridor": "NH-48 Thandalam",
+          "lat": 13.0258,
+          "lon": 80.0159,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 3.66,
+          "estimated_ambulance_eta_min": 8
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 16.56,
+          "vlm_latency_ms": 6223.9,
+          "detection_to_dispatch_s": 10.7,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A07_night_glare",
+      "condition": "night",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 6,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A07_night_glare.mp4",
+        "duration_s": 23.14,
+        "frames_sampled": 140,
+        "mean_infer_ms": 18.46,
+        "effective_edge_fps": 54.2,
+        "wall_scan_s": 7.31,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 4.74,
+        "peak_score": 0.673,
+        "peak_time_s": 5.14,
+        "first_trigger_s": 1.0,
+        "peak_reason": "flow_chaos(3,4)=4.41 | persist=1.35x",
+        "peak_roi": [
+          778.6666666666666,
+          477.0,
+          1141.3333333333333,
+          720.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P2_SEVERE",
+        "confidence": 0.94,
+        "crash_timestamp_s": 6.5,
+        "edar_accident_type": "Hit from side",
+        "vehicles_involved": [
+          "Truck/HGV",
+          "Auto-rickshaw",
+          "Car/SUV"
+        ],
+        "impact_severity": "moderate",
+        "aftermath_status": "damaged_lane_blocked_ambulatory",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_BLS_POLICE",
+        "reasoning": "A large blue container truck turns sharply across the intersection and sideswipes an auto-rickshaw and minivan around 06.5s, trapping the auto against the truck. The vehicles remain immobilized blocking main traffic lanes as bystanders gather to assist the trapped occupants.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 6.24,
+        "vlm_latency_ms": 6887.5
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231834-D4FE",
+        "timestamp_ist": "2026-12-19T23:18:34.702545+05:30",
+        "clip_id": "A07_night_glare",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-11",
+          "location": "NH-48 Poonamallee Outer Ring Rd, Chennai",
+          "lat": 13.0472,
+          "lon": 80.0954
+        },
+        "triage": {
+          "severity_tier": "P2_SEVERE",
+          "recommended_response": "DISPATCH_108_BLS_POLICE",
+          "ambulance_dispatched": true,
+          "confidence": 0.94,
+          "reasoning": "A large blue container truck turns sharply across the intersection and sideswipes an auto-rickshaw and minivan around 06.5s, trapping the auto against the truck. The vehicles remain immobilized blocking main traffic lanes as bystanders gather to assist the trapped occupants."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit from side",
+          "vehicles_involved": [
+            "Truck/HGV",
+            "Auto-rickshaw",
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "damaged_lane_blocked_ambulatory",
+          "road_condition_tag": "night",
+          "gps_lat": 13.0472,
+          "gps_lon": 80.0954
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 5.12,
+          "estimated_ambulance_eta_min": 11
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 18.46,
+          "vlm_latency_ms": 6887.5,
+          "detection_to_dispatch_s": 11.4,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A08_night_2w",
+      "condition": "night",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 9,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A08_night_2w.mp4",
+        "duration_s": 36.92,
+        "frames_sampled": 231,
+        "mean_infer_ms": 16.48,
+        "effective_edge_fps": 60.7,
+        "wall_scan_s": 12.69,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 6.33,
+        "peak_score": 0.733,
+        "peak_time_s": 13.28,
+        "first_trigger_s": 4.48,
+        "peak_reason": "flow_chaos(2,0)=4.99 | persist=1.33x",
+        "peak_roi": [
+          0.0,
+          297.0,
+          288.00000000000006,
+          603.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P3_MINOR",
+        "confidence": 0.94,
+        "crash_timestamp_s": 14.5,
+        "edar_accident_type": "Skidding or Overturn",
+        "vehicles_involved": [
+          "Motorcycle/2W"
+        ],
+        "impact_severity": "low",
+        "aftermath_status": "walked_away_standing",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+        "reasoning": "A motorcycle carrying two individuals skidded and fell at low speed around 14.5s. In the immediate aftermath, both rider and pillion got up on their feet, stood independently, and bystanders helped right the bike without any severe injuries or trapped victims.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 4.67,
+        "vlm_latency_ms": 7653.9
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231855-B44A",
+        "timestamp_ist": "2026-12-19T23:18:55.469141+05:30",
+        "clip_id": "A08_night_2w",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-11",
+          "location": "NH-48 Poonamallee Outer Ring Rd, Chennai",
+          "lat": 13.0472,
+          "lon": 80.0954
+        },
+        "triage": {
+          "severity_tier": "P3_MINOR",
+          "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+          "ambulance_dispatched": false,
+          "confidence": 0.94,
+          "reasoning": "A motorcycle carrying two individuals skidded and fell at low speed around 14.5s. In the immediate aftermath, both rider and pillion got up on their feet, stood independently, and bystanders helped right the bike without any severe injuries or trapped victims."
+        },
+        "edar_prefill": {
+          "accident_type": "Skidding or Overturn",
+          "vehicles_involved": [
+            "Motorcycle/2W"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "walked_away_standing",
+          "road_condition_tag": "night",
+          "gps_lat": 13.0472,
+          "gps_lon": 80.0954
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 16.48,
+          "vlm_latency_ms": 7653.9,
+          "detection_to_dispatch_s": 12.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A10_swift_headon",
+      "condition": "day",
+      "ground_truth_tier": "P2_SEVERE",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": true,
+      "crash_timestamp_s": 2,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A10_swift_headon.mp4",
+        "duration_s": 25.12,
+        "frames_sampled": 126,
+        "mean_infer_ms": 17.65,
+        "effective_edge_fps": 56.7,
+        "wall_scan_s": 6.51,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 9.12,
+        "peak_score": 0.799,
+        "peak_time_s": 2.2,
+        "first_trigger_s": 1.0,
+        "peak_reason": "flow_chaos(2,3)=6.29 | persist=1.55x",
+        "peak_roi": [
+          374.53333333333336,
+          198.0,
+          614.8,
+          402.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P2_SEVERE",
+        "confidence": 0.95,
+        "crash_timestamp_s": 2.0,
+        "edar_accident_type": "Head-on collision",
+        "vehicles_involved": [
+          "Car/SUV"
+        ],
+        "impact_severity": "moderate",
+        "aftermath_status": "damaged_lane_blocked_ambulatory",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": true,
+        "ambulance_dispatch_required": true,
+        "recommended_response": "DISPATCH_108_BLS_POLICE",
+        "reasoning": "A gray hatchback attempting to enter/turn across traffic collides head-on/offset with an oncoming silver hatchback at 00:02.0, causing significant frontal damage and debris. Both vehicles block the lane, while occupants exit ambulatory without critical immobilizing injuries.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 2.46,
+        "vlm_latency_ms": 54275.9
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-231956-E645",
+        "timestamp_ist": "2026-12-19T23:19:56.661459+05:30",
+        "clip_id": "A10_swift_headon",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P2_SEVERE",
+          "recommended_response": "DISPATCH_108_BLS_POLICE",
+          "ambulance_dispatched": true,
+          "confidence": 0.95,
+          "reasoning": "A gray hatchback attempting to enter/turn across traffic collides head-on/offset with an oncoming silver hatchback at 00:02.0, causing significant frontal damage and debris. Both vehicles block the lane, while occupants exit ambulatory without critical immobilizing injuries."
+        },
+        "edar_prefill": {
+          "accident_type": "Head-on collision",
+          "vehicles_involved": [
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "damaged_lane_blocked_ambulatory",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": {
+          "id": "TN-01",
+          "name": "Sri Ramachandra Medical Centre (SRMC) Trauma Unit",
+          "corridor": "NH-48 Porur",
+          "lat": 13.0392,
+          "lon": 80.1419,
+          "trauma_level": "Level-1",
+          "cashless_pmjay": true,
+          "als_ready": true,
+          "distance_km": 1.61,
+          "estimated_ambulance_eta_min": 5
+        },
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 17.65,
+          "vlm_latency_ms": 54275.9,
+          "detection_to_dispatch_s": 58.8,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": true
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A04_flyover_skid",
+      "condition": "day",
+      "ground_truth_tier": "P3_MINOR",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": 13,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A04_flyover_skid.mp4",
+        "duration_s": 23.03,
+        "frames_sampled": 139,
+        "mean_infer_ms": 23.09,
+        "effective_edge_fps": 43.3,
+        "wall_scan_s": 11.75,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 11.08,
+        "peak_score": 0.828,
+        "peak_time_s": 14.5,
+        "first_trigger_s": 1.0,
+        "peak_reason": "spin_snap(truck#59) + flow_chaos(3,3)=5.28 | persist=1.55x",
+        "peak_roi": [
+          1761.8958740234375,
+          237.08697509765625,
+          1919.0,
+          366.40155029296875
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P3_MINOR",
+        "confidence": 0.94,
+        "crash_timestamp_s": 14.5,
+        "edar_accident_type": "Skidding or Overturn",
+        "vehicles_involved": [
+          "Motorcycle/2W"
+        ],
+        "impact_severity": "low",
+        "aftermath_status": "walked_away_standing",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+        "reasoning": "A motorcycle carrying two riders loses balance and slides onto the road at 14.5s. In the aftermath, both riders stand straight up onto their feet unassisted and walk normally, requiring only traffic clearance rather than emergency medical dispatch.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 5.38,
+        "vlm_latency_ms": 6673.0
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232015-61E5",
+        "timestamp_ist": "2026-12-19T23:20:15.521085+05:30",
+        "clip_id": "A04_flyover_skid",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P3_MINOR",
+          "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+          "ambulance_dispatched": false,
+          "confidence": 0.94,
+          "reasoning": "A motorcycle carrying two riders loses balance and slides onto the road at 14.5s. In the aftermath, both riders stand straight up onto their feet unassisted and walk normally, requiring only traffic clearance rather than emergency medical dispatch."
+        },
+        "edar_prefill": {
+          "accident_type": "Skidding or Overturn",
+          "vehicles_involved": [
+            "Motorcycle/2W"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "walked_away_standing",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 23.09,
+          "vlm_latency_ms": 6673.0,
+          "detection_to_dispatch_s": 11.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A09_urban_ped_walk",
+      "condition": "day",
+      "ground_truth_tier": "P3_MINOR",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": 4,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A09_urban_ped_walk.mp4",
+        "duration_s": 20.03,
+        "frames_sampled": 121,
+        "mean_infer_ms": 21.19,
+        "effective_edge_fps": 47.2,
+        "wall_scan_s": 7.61,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 12.18,
+        "peak_score": 0.841,
+        "peak_time_s": 1.0,
+        "first_trigger_s": 1.0,
+        "peak_reason": "flow_chaos(3,3)=10.08 | persist=1.55x",
+        "peak_roi": [
+          565.3333333333334,
+          477.0,
+          928.0,
+          720.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P3_MINOR",
+        "confidence": 0.94,
+        "crash_timestamp_s": 4.5,
+        "edar_accident_type": "Hit pedestrian",
+        "vehicles_involved": [
+          "Motorcycle/2W",
+          "Pedestrian"
+        ],
+        "impact_severity": "low",
+        "aftermath_status": "walked_away_standing",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+        "reasoning": "A motorcycle travelling at low speed clips a crossing pedestrian in black attire, causing the motorcycle to fall. Both the pedestrian and the rider immediately stay on their feet and walk away unassisted with no immobile victims.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 5.54,
+        "vlm_latency_ms": 6735.9
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232030-4A58",
+        "timestamp_ist": "2026-12-19T23:20:30.288883+05:30",
+        "clip_id": "A09_urban_ped_walk",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P3_MINOR",
+          "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+          "ambulance_dispatched": false,
+          "confidence": 0.94,
+          "reasoning": "A motorcycle travelling at low speed clips a crossing pedestrian in black attire, causing the motorcycle to fall. Both the pedestrian and the rider immediately stay on their feet and walk away unassisted with no immobile victims."
+        },
+        "edar_prefill": {
+          "accident_type": "Hit pedestrian",
+          "vehicles_involved": [
+            "Motorcycle/2W",
+            "Pedestrian"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "walked_away_standing",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 21.19,
+          "vlm_latency_ms": 6735.9,
+          "detection_to_dispatch_s": 11.3,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "A12_scorpio_walk",
+      "condition": "rural",
+      "ground_truth_tier": "P3_MINOR",
+      "gt_is_crash": true,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": 14,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/A12_scorpio_walk.mp4",
+        "duration_s": 28.04,
+        "frames_sampled": 176,
+        "mean_infer_ms": 19.55,
+        "effective_edge_fps": 51.2,
+        "wall_scan_s": 10.21,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 4.51,
+        "peak_score": 0.662,
+        "peak_time_s": 14.88,
+        "first_trigger_s": 1.12,
+        "peak_reason": "flow_chaos(2,2)=3.21 | persist=1.54x",
+        "peak_roi": [
+          352.0,
+          297.0,
+          714.6666666666667,
+          603.0
+        ]
+      },
+      "triage": {
+        "is_crash": true,
+        "severity_tier": "P3_MINOR",
+        "confidence": 0.94,
+        "crash_timestamp_s": 15.0,
+        "edar_accident_type": "Head-on collision",
+        "vehicles_involved": [
+          "Motorcycle/2W",
+          "Car/SUV"
+        ],
+        "impact_severity": "low",
+        "aftermath_status": "walked_away_standing",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+        "reasoning": "A motorcycle travelling at low speed collides with the front of a white SUV at 00:15.0. The rider never falls or becomes incapacitated, remains standing immediately on his feet, and inspects the vehicle, requiring no 108 medical response.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 1.83,
+        "vlm_latency_ms": 17895.1
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232058-881A",
+        "timestamp_ist": "2026-12-19T23:20:58.799315+05:30",
+        "clip_id": "A12_scorpio_walk",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-19",
+          "location": "NH-48 Sriperumbudur - Thandalam Stretch",
+          "lat": 13.0082,
+          "lon": 79.9874
+        },
+        "triage": {
+          "severity_tier": "P3_MINOR",
+          "recommended_response": "POLICE_TRAFFIC_ASSIST_ONLY_NO_108",
+          "ambulance_dispatched": false,
+          "confidence": 0.94,
+          "reasoning": "A motorcycle travelling at low speed collides with the front of a white SUV at 00:15.0. The rider never falls or becomes incapacitated, remains standing immediately on his feet, and inspects the vehicle, requiring no 108 medical response."
+        },
+        "edar_prefill": {
+          "accident_type": "Head-on collision",
+          "vehicles_involved": [
+            "Motorcycle/2W",
+            "Car/SUV"
+          ],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "walked_away_standing",
+          "road_condition_tag": "rural",
+          "gps_lat": 13.0082,
+          "gps_lon": 79.9874
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 19.55,
+          "vlm_latency_ms": 17895.1,
+          "detection_to_dispatch_s": 22.4,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N01_janpath_peds",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N01_janpath_peds.mp4",
+        "duration_s": 25.0,
+        "frames_sampled": 150,
+        "mean_infer_ms": 18.52,
+        "effective_edge_fps": 54.0,
+        "wall_scan_s": 12.97,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 8.91,
+        "peak_score": 0.795,
+        "peak_time_s": 17.67,
+        "first_trigger_s": 1.0,
+        "peak_reason": "flow_chaos(3,0)=7.33 | persist=1.35x",
+        "peak_roi": [
+          0.0,
+          692.975,
+          429.75,
+          1046.0
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "A pedestrian crosses the wide intersection while vehicles, two-wheelers, and auto-rickshaws yield and navigate around him normally without any collision or contact.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "edge_window_streamcopy_14s",
+        "payload_mb": 14.21,
+        "vlm_latency_ms": 23286.6
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232135-C59F",
+        "timestamp_ist": "2026-12-19T23:21:35.539615+05:30",
+        "clip_id": "N01_janpath_peds",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "A pedestrian crosses the wide intersection while vehicles, two-wheelers, and auto-rickshaws yield and navigate around him normally without any collision or contact."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 18.52,
+          "vlm_latency_ms": 23286.6,
+          "detection_to_dispatch_s": 27.8,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N02_janpath_heavy",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N02_janpath_heavy.mp4",
+        "duration_s": 25.0,
+        "frames_sampled": 150,
+        "mean_infer_ms": 19.54,
+        "effective_edge_fps": 51.2,
+        "wall_scan_s": 13.15,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 8.49,
+        "peak_score": 0.787,
+        "peak_time_s": 12.0,
+        "first_trigger_s": 1.67,
+        "peak_reason": "spin_snap(motorcycle#24) + flow_chaos(3,2)=2.52 | persist=1.30x",
+        "peak_roi": [
+          226.1814727783203,
+          737.0515747070312,
+          483.1562194824219,
+          856.297607421875
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Normal urban intersection traffic flow with vehicles, auto-rickshaws, and motorcycles traversing and turning without any collision or incident.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "edge_window_streamcopy_14s",
+        "payload_mb": 14.23,
+        "vlm_latency_ms": 11656.6
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232200-D40E",
+        "timestamp_ist": "2026-12-19T23:22:00.832323+05:30",
+        "clip_id": "N02_janpath_heavy",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "Normal urban intersection traffic flow with vehicles, auto-rickshaws, and motorcycles traversing and turning without any collision or incident."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 19.54,
+          "vlm_latency_ms": 11656.6,
+          "detection_to_dispatch_s": 16.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N03_madhuram_mix",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N03_madhuram_mix.mp4",
+        "duration_s": 25.0,
+        "frames_sampled": 150,
+        "mean_infer_ms": 18.11,
+        "effective_edge_fps": 55.2,
+        "wall_scan_s": 9.58,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 4.32,
+        "peak_score": 0.653,
+        "peak_time_s": 3.83,
+        "first_trigger_s": 2.0,
+        "peak_reason": "2w_tipover(#5) + flow_chaos(3,2)=5.85 | persist=0.61x",
+        "peak_roi": [
+          332.4544372558594,
+          607.7261352539062,
+          498.1268615722656,
+          708.5408325195312
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Normal traffic progression of motorcycles, scooters, and cars traveling smoothly along the urban road with no physical collision or tip-over occurring.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 10.9,
+        "vlm_latency_ms": 7033.3
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232217-E91C",
+        "timestamp_ist": "2026-12-19T23:22:17.896622+05:30",
+        "clip_id": "N03_madhuram_mix",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "Normal traffic progression of motorcycles, scooters, and cars traveling smoothly along the urban road with no physical collision or tip-over occurring."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 18.11,
+          "vlm_latency_ms": 7033.3,
+          "detection_to_dispatch_s": 11.6,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N04_madhuram_2w",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N04_madhuram_2w.mp4",
+        "duration_s": 24.0,
+        "frames_sampled": 144,
+        "mean_infer_ms": 18.58,
+        "effective_edge_fps": 53.8,
+        "wall_scan_s": 9.23,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 4.79,
+        "peak_score": 0.676,
+        "peak_time_s": 18.5,
+        "first_trigger_s": 1.0,
+        "peak_reason": "flow_chaos(2,3)=3.21 | persist=1.55x",
+        "peak_roi": [
+          563.5666666666666,
+          292.875,
+          925.0999999999999,
+          594.625
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "The clip shows continuous, unimpeded two-wheeler and four-wheeler traffic travelling smoothly along the bypass road with no collision, fall, or obstruction.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 10.89,
+        "vlm_latency_ms": 6646.0
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232234-3E2E",
+        "timestamp_ist": "2026-12-19T23:22:34.200095+05:30",
+        "clip_id": "N04_madhuram_2w",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "The clip shows continuous, unimpeded two-wheeler and four-wheeler traffic travelling smoothly along the bypass road with no collision, fall, or obstruction."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 18.58,
+          "vlm_latency_ms": 6646.0,
+          "detection_to_dispatch_s": 11.2,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N05_dethali_trucks",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N05_dethali_trucks.mp4",
+        "duration_s": 30.8,
+        "frames_sampled": 185,
+        "mean_infer_ms": 17.7,
+        "effective_edge_fps": 56.5,
+        "wall_scan_s": 9.87,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 6.62,
+        "peak_score": 0.742,
+        "peak_time_s": 18.5,
+        "first_trigger_s": 3.0,
+        "peak_reason": "flow_chaos(3,0)=5.66 | persist=1.55x",
+        "peak_roi": [
+          0.0,
+          296.8,
+          190.8,
+          448.0
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.99,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Normal traffic progression observed throughout the entire video clip with motorcycles, trucks, buses, and cars traveling along the roadway without any collision, impact, or hazardous incident.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 7.8,
+        "vlm_latency_ms": 6414.6
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232250-D09C",
+        "timestamp_ist": "2026-12-19T23:22:50.885913+05:30",
+        "clip_id": "N05_dethali_trucks",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.99,
+          "reasoning": "Normal traffic progression observed throughout the entire video clip with motorcycles, trucks, buses, and cars traveling along the roadway without any collision, impact, or hazardous incident."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 17.7,
+          "vlm_latency_ms": 6414.6,
+          "detection_to_dispatch_s": 10.9,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    },
+    {
+      "clip_id": "N06_dethali_autos",
+      "condition": "day",
+      "ground_truth_tier": "P0_FALSE_ALARM",
+      "gt_is_crash": false,
+      "gt_dispatch_ambulance": false,
+      "crash_timestamp_s": null,
+      "edge": {
+        "backend": "TensorRT-11.4.1.31-Native",
+        "video_path": "data/clips/N06_dethali_autos.mp4",
+        "duration_s": 30.73,
+        "frames_sampled": 185,
+        "mean_infer_ms": 17.17,
+        "effective_edge_fps": 58.2,
+        "wall_scan_s": 9.72,
+        "triggered": true,
+        "threshold": 0.42,
+        "peak_raw": 7.68,
+        "peak_score": 0.769,
+        "peak_time_s": 10.67,
+        "first_trigger_s": 6.33,
+        "peak_reason": "flow_chaos(3,2)=4.96 | persist=1.55x",
+        "peak_roi": [
+          233.20000000000002,
+          296.8,
+          473.4666666666667,
+          448.0
+        ]
+      },
+      "triage": {
+        "is_crash": false,
+        "severity_tier": "P0_FALSE_ALARM",
+        "confidence": 0.98,
+        "crash_timestamp_s": null,
+        "edar_accident_type": "None",
+        "vehicles_involved": [],
+        "impact_severity": "none",
+        "aftermath_status": "normal_traffic_flow",
+        "estimated_victims_down": 0,
+        "fire_or_smoke_detected": false,
+        "crowd_gathering": false,
+        "ambulance_dispatch_required": false,
+        "recommended_response": "SUPPRESS_FALSE_ALARM",
+        "reasoning": "Normal continuous traffic flow with auto-rickshaws, cars, and trucks passing without collision or incident.",
+        "vlm_model": "gemini-3.8-flash",
+        "vlm_mode": "VertexAI (cctvsentinel/global)",
+        "vlm_video_fps": 2.0,
+        "vlm_media_res": "HIGH",
+        "vlm_thinking_level": "LOW",
+        "payload_mode": "full_clip_inline_mp4",
+        "payload_mb": 8.28,
+        "vlm_latency_ms": 25019.3
+      },
+      "dispatch_packet": {
+        "incident_id": "COERS-20261219-232326-14C9",
+        "timestamp_ist": "2026-12-19T23:23:26.026345+05:30",
+        "clip_id": "N06_dethali_autos",
+        "camera_node": {
+          "camera_id": "NH48-TN-CAM-04",
+          "location": "NH-48 Porur Bypass Flyover, Chennai",
+          "lat": 13.0365,
+          "lon": 80.1565
+        },
+        "triage": {
+          "severity_tier": "P0_FALSE_ALARM",
+          "recommended_response": "SUPPRESS_FALSE_ALARM",
+          "ambulance_dispatched": false,
+          "confidence": 0.98,
+          "reasoning": "Normal continuous traffic flow with auto-rickshaws, cars, and trucks passing without collision or incident."
+        },
+        "edar_prefill": {
+          "accident_type": "None",
+          "vehicles_involved": [],
+          "estimated_victims_down": 0,
+          "fire_or_smoke": false,
+          "aftermath_status": "normal_traffic_flow",
+          "road_condition_tag": "day",
+          "gps_lat": 13.0365,
+          "gps_lon": 80.1565
+        },
+        "hospital_routing": null,
+        "golden_hour_telemetry": {
+          "edge_backend": "TensorRT-11.4.1.31-Native",
+          "edge_infer_ms": 17.17,
+          "vlm_latency_ms": 25019.3,
+          "detection_to_dispatch_s": 29.5,
+          "baseline_bystander_call_delay_min": 8.5,
+          "pmjay_cashless_preauth_triggered": false
+        },
+        "privacy_compliance": {
+          "standard": "DPDP Act 2023 Edge-First Privacy",
+          "pii_stored": false,
+          "evidence_redaction": "Person heads and lower-vehicle plate regions blurred prior to archival"
+        }
+      }
+    }
+  ]
+}

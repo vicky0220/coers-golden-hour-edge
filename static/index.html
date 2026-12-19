@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoERS Golden-Hour Edge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Apple HIG Light Appearance */
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --fill: #f2f2f7;
+      --fill-2: #e8e8ed;
+      --fill-hover: rgba(0, 0, 0, 0.04);
+      --hairline: rgba(0, 0, 0, 0.075);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+
+      --label: #1d1d1f;
+      --label-2: #515154;
+      --label-3: #86868b;
+
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-tint: rgba(0, 113, 227, 0.10);
+
+      --p1: #ff3b30; --p1-bg: rgba(255, 59, 48, 0.10); --p1-ink: #c9251d;
+      --p2: #ff9500; --p2-bg: rgba(255, 149, 0, 0.12); --p2-ink: #b25c00;
+      --p3: #007aff; --p3-bg: rgba(0, 122, 255, 0.10); --p3-ink: #0058bd;
+      --p0: #34c759; --p0-bg: rgba(52, 199, 89, 0.12); --p0-ink: #1a7f37;
+
+      --stage-bg: #000000;
+      --code-bg: #f5f5f7;
+      --code-ink: #1d1d1f;
+
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.035);
+      --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.10), 0 1px 1px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.28);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    [data-theme="dark"] {
+      /* Apple HIG Dark Appearance */
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-glass: rgba(28, 28, 30, 0.78);
+      --fill: #2c2c2e;
+      --fill-2: #3a3a3c;
+      --fill-hover: rgba(255, 255, 255, 0.06);
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+
+      --label: #f5f5f7;
+      --label-2: #aeaeb2;
+      --label-3: #8e8e93;
+
+      --blue: #0a84ff;
+      --blue-hover: #3399ff;
+      --blue-tint: rgba(10, 132, 255, 0.18);
+
+      --p1: #ff453a; --p1-bg: rgba(255, 69, 58, 0.18); --p1-ink: #ff8a82;
+      --p2: #ff9f0a; --p2-bg: rgba(255, 159, 10, 0.18); --p2-ink: #ffc966;
+      --p3: #0a84ff; --p3-bg: rgba(10, 132, 255, 0.18); --p3-ink: #6cb4ff;
+      --p0: #30d158; --p0-bg: rgba(48, 209, 88, 0.18); --p0-ink: #6ee78e;
+
+      --stage-bg: #000000;
+      --code-bg: #111113;
+      --code-ink: #a5d6ff;
+
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-modal: 0 32px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ultra-clean macOS scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 999px; }
+
+    /* Translucent Frosted Top Navigation Bar */
+    header {
+      height: 58px;
+      padding: 0 22px;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .app-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #ff453a, #d70015);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(255, 59, 48, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-copy { display: flex; flex-direction: column; min-width: 0; }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--label);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--label-3);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .status-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--label-2);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--p0);
+      box-shadow: 0 0 0 3px var(--p0-bg);
+      flex-shrink: 0;
+    }
+
+    /* Apple Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+
+    .btn-secondary {
+      background: var(--fill);
+      color: var(--label);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--fill-2); }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+    }
+
+    /* 3-Column macOS App Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr) 392px;
+      gap: 16px;
+      padding: 16px 20px 18px;
+      height: calc(100vh - 58px);
+      overflow: hidden;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sheet-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title-group { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .sheet-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--label);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sheet-subtitle {
+      font-size: 11.5px;
+      color: var(--label-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sheet-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    /* CRITICAL: prevent flex children from ever shrinking or clipping */
+    .sheet-body > * { flex-shrink: 0; }
+
+    /* Apple Segmented Control */
+    .segmented {
+      display: flex;
+      background: var(--fill);
+      padding: 2.5px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--label-2);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--label); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--label);
+      font-weight: 600;
+      box-shadow: var(--shadow-seg);
+    }
+
+    /* Left Sidebar (macOS Finder/Mail style) */
+    .sidebar-tools {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-wrap { position: relative; }
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--label-3);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 33px;
+      padding: 0 12px 0 32px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--fill);
+      color: var(--label);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input::placeholder { color: var(--label-3); }
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-tint);
+    }
+
+    .feed-list {
+      padding: 8px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .feed-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      color: var(--label);
+      transition: background 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .feed-row:hover { background: var(--fill-hover); }
+    .feed-row.active {
+      background: var(--blue-tint);
+    }
+    .feed-row.active .feed-id { color: var(--blue); }
+    .feed-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feed-id {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feed-desc {
+      font-size: 11.5px;
+      color: var(--label-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Clean Apple Tint Pills */
+    .tier-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .b-P1_CRITICAL    { background: var(--p1-bg); color: var(--p1-ink); }
+    .b-P2_SEVERE      { background: var(--p2-bg); color: var(--p2-ink); }
+    .b-P3_MINOR       { background: var(--p3-bg); color: var(--p3-ink); }
+    .b-P0_FALSE_ALARM { background: var(--p0-bg); color: var(--p0-ink); }
+
+    /* Center Stage: Video Player + Evidence */
+    .video-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 410px;
+      background: var(--stage-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .video-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .stage-empty {
+      text-align: center;
+      padding: 28px;
+      max-width: 420px;
+    }
+    .stage-empty h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f5f5f7;
+      letter-spacing: -0.015em;
+    }
+    .stage-empty p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #98989d;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--label);
+    }
+    .sec-caption {
+      font-size: 11.5px;
+      color: var(--label-3);
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .snap-tile {
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--fill);
+      border: 1px solid var(--hairline);
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .snap-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+    }
+    .snap-tile img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .snap-caption {
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: var(--surface);
+      font-size: 11px;
+    }
+    .snap-caption .ph { font-weight: 600; color: var(--label); }
+    .snap-caption .ts { font-weight: 500; color: var(--label-3); }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--label-3);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .roi-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--hairline);
+      cursor: zoom-in;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .roi-box:hover {
+      transform: translateY(-1px);
+      border-color: var(--blue);
+    }
+    .roi-box img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Right Inspector (Apple Health / Emergency Card style) */
+    .verdict-hero {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--fill);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .verdict-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--label);
+    }
+    .verdict-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--label-3);
+      flex-shrink: 0;
+    }
+    .verdict-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--label-2);
+    }
+    .verdict-meta {
+      font-size: 12.5px;
+      color: var(--label-2);
+      line-height: 1.45;
+    }
+
+    .v-P1_CRITICAL { background: var(--p1-bg); }
+    .v-P1_CRITICAL .verdict-dot { background: var(--p1); }
+    .v-P1_CRITICAL .verdict-title, .v-P1_CRITICAL .verdict-tag { color: var(--p1-ink); }
+
+    .v-P2_SEVERE { background: var(--p2-bg); }
+    .v-P2_SEVERE .verdict-dot { background: var(--p2); }
+    .v-P2_SEVERE .verdict-title, .v-P2_SEVERE .verdict-tag { color: var(--p2-ink); }
+
+    .v-P3_MINOR { background: var(--p3-bg); }
+    .v-P3_MINOR .verdict-dot { background: var(--p3); }
+    .v-P3_MINOR .verdict-title, .v-P3_MINOR .verdict-tag { color: var(--p3-ink); }
+
+    .v-P0_FALSE_ALARM { background: var(--p0-bg); }
+    .v-P0_FALSE_ALARM .verdict-dot { background: var(--p0); }
+    .v-P0_FALSE_ALARM .verdict-title, .v-P0_FALSE_ALARM .verdict-tag { color: var(--p0-ink); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric-card {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--fill);
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--label-3);
+    }
+    .metric-value {
+      margin-top: 3px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--label);
+    }
+    .metric-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--label-3);
+    }
+
+    .info-group {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--fill);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .info-group-title {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--label-3);
+      letter-spacing: 0.01em;
+    }
+    .reasoning-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--label);
+    }
+    .list-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+    }
+    .list-row:first-child { border-top: none; padding-top: 0; }
+    .list-row:last-child { padding-bottom: 0; }
+    .list-row .k { color: var(--label-3); flex-shrink: 0; }
+    .list-row .v { color: var(--label); font-weight: 500; text-align: right; }
+
+    pre.code-block {
+      margin: 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow: auto;
+      flex: 1;
+      min-height: 260px;
+    }
+
+    /* Modals (Apple Sheet style) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-stage {
+      background: #000;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filmstrip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .film-dot {
+      border: none;
+      background: var(--fill);
+      color: var(--label-2);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .film-dot.active { background: var(--blue); color: #fff; }
+
+    /* Benchmark Sheet */
+    .bench-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .bench-stat {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--fill);
+    }
+    .bench-big {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--label);
+    }
+    .apple-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .apple-table th, .apple-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+    }
+    .apple-table th {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--label-3);
+      letter-spacing: 0.02em;
+    }
+    .apple-table tr.hi td { background: var(--p0-bg); font-weight: 600; }
+
+    .spin {
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: rot 0.7s linear infinite;
+    }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    @media (max-width: 1200px) {
+      .workspace { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .bench-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="app-icon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M2 12h20" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1>CoERS Golden-Hour Edge</h1>
+        <span class="brand-sub">Theme 03 Emergency Care &middot; IIT Madras Road Safety Hackathon 2027</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <span class="status-capsule" id="statusCapsule">
+        <span class="pulse-dot"></span>
+        <span>Connecting...</span>
+      </span>
+      <button class="btn btn-secondary" onclick="openBenchModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        Benchmark
+      </button>
+      <button class="btn btn-secondary btn-icon" id="themeBtn" onclick="toggleTheme()" title="Toggle Appearance" aria-label="Toggle Light/Dark Mode">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: CCTV Feeds -->
+    <section class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title-group">
+          <h2 class="sheet-title">CCTV Feeds</h2>
+          <span class="sheet-subtitle"><span id="clipCount">0</span> benchmark clips</span>
+        </div>
+        <input type="file" id="uploadInput" accept=".mp4,.mov,.avi" style="display:none" />
+        <button class="btn btn-secondary" style="height:28px; padding:0 10px; font-size:12px;" onclick="document.getElementById('uploadInput').click()">
+          + Upload
+        </button>
+      </div>
+
+      <div class="sidebar-tools">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchBox" class="search-input" placeholder="Search feeds..." oninput="renderClipList()" />
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" onclick="setFilter('ALL', this)">All</button>
+          <button class="seg-btn" onclick="setFilter('P1_CRITICAL', this)">P1</button>
+          <button class="seg-btn" onclick="setFilter('P2_SEVERE', this)">P2</button>
+          <button class="seg-btn" onclick="setFilter('P3_MINOR', this)">P3</button>
+          <button class="seg-btn" onclick="setFilter('P0_FALSE_ALARM', this)">P0</button>
+        </div>
+      </div>
+
+      <div class="feed-list" id="clipList">
+        <div style="padding:14px; font-size:12.5px; color:var(--label-3);">Loading feeds...</div>
+      </div>
+    </section>
+
+    <!-- Center Stage: Video Stream & Clickable Evidence -->
+    <section class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title-group">
+          <h2 class="sheet-title" id="activeClipTitle">Select a CCTV feed</h2>
+          <span class="sheet-subtitle" id="activeClipSub">Real-time Jetson TensorRT 11.4 stream &amp; temporal evidence</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+          <button class="btn btn-secondary" id="replayBtn" onclick="replayStream()" disabled title="Replay stream">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Replay
+          </button>
+          <button class="btn btn-secondary" id="forceBtn" onclick="runSelected(true)" disabled>Force VLM</button>
+          <button class="btn btn-primary" id="runBtn" onclick="runSelected(false)" disabled>Run Edge + VLM</button>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <div class="video-stage" id="streamBox">
+          <div class="stage-empty">
+            <h3>Jetson Orin Nano Live Monitor</h3>
+            <p>Choose a roadside CCTV clip from the sidebar to run native TensorRT detection and 4-tier Gemini trauma triage.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="sec-head">
+            <h3 class="sec-title">5-Frame Temporal Evidence</h3>
+            <span class="sec-caption">Click any frame to inspect full-screen</span>
+          </div>
+          <div class="strip-grid" id="evidenceStrip">
+            <div class="empty-box">
+              Click <b>Run Edge + VLM</b> to capture 5 chronological snapshots anchored to the impact moment.
+            </div>
+          </div>
+        </div>
+
+        <div id="roiWrap" style="display:none; flex-direction:column; gap:10px;">
+          <div class="sec-head">
+            <h3 class="sec-title">2&times; Impact ROI Comparison</h3>
+            <span class="sec-caption">T0 Impact vs T+4.5s Aftermath &middot; Click to zoom</span>
+          </div>
+          <div class="roi-box" onclick="openLightbox(lightboxItems.length - 1)">
+            <img id="roiImg" alt="2x Impact ROI Comparison" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Triage & Dispatch -->
+    <section class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title-group">
+          <h2 class="sheet-title">Triage &amp; Dispatch</h2>
+          <span class="sheet-subtitle">108 EMRI &amp; e-DAR-Aligned (Simulated)</span>
+        </div>
+        <div class="segmented" style="width:154px;">
+          <button class="seg-btn active" id="tabSummary" onclick="switchRightTab('summary')">Summary</button>
+          <button class="seg-btn" id="tabEdar" onclick="switchRightTab('edar')">e-DAR</button>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="rightSummary">
+        <div id="verdictBox" class="verdict-hero">
+          <div class="verdict-row">
+            <span class="verdict-title"><span class="verdict-dot"></span>Awaiting Triage</span>
+            <span class="verdict-tag">Idle</span>
+          </div>
+          <div class="verdict-meta">
+            Decision-support triage: classifies severity (P1–P3 / P0), routes nearest trauma hospital, and drafts a simulated e-DAR-aligned payload for 1-click operator confirm.
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="kpiGrid">
+          <div class="metric-card"><div class="metric-label">Stage 1 Edge</div><div class="metric-value">&mdash;</div></div>
+          <div class="metric-card"><div class="metric-label">Stage 2 VLM</div><div class="metric-value">&mdash;</div></div>
+          <div class="metric-card"><div class="metric-label">108 Ambulance</div><div class="metric-value">&mdash;</div></div>
+          <div class="metric-card"><div class="metric-label">e-DAR-Aligned Class</div><div class="metric-value">&mdash;</div></div>
+        </div>
+
+        <div class="info-group">
+          <h3 class="info-group-title">Visual Reasoning &amp; Aftermath</h3>
+          <div class="reasoning-text" id="reasoningText">No incident analyzed yet.</div>
+          <div class="list-rows">
+            <div class="list-row"><span class="k">Aftermath</span><span class="v" id="aftermathVal">&mdash;</span></div>
+            <div class="list-row"><span class="k">Ground Truth</span><span class="v" id="gtVal">&mdash;</span></div>
+          </div>
+        </div>
+
+        <div class="info-group">
+          <h3 class="info-group-title">Hospital &amp; Golden-Hour Routing</h3>
+          <div class="list-rows" id="hospitalBlock">
+            <div class="list-row"><span class="k">Trauma Facility</span><span class="v">&mdash;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="rightEdar" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="sec-title">e-DAR-Aligned Payload (Simulated)</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary" style="height:28px; padding:0 11px; font-size:11.5px;" onclick="copyEdarJson(this)">Copy</button>
+            <button class="btn btn-secondary" style="height:28px; padding:0 11px; font-size:11.5px;" onclick="downloadEdarJson()">Download</button>
+          </div>
+        </div>
+        <pre class="code-block" id="edarJson">{}</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="lbTitle" style="font-size:14px;">Snapshot</strong>
+          <span id="lbSub" style="font-size:12px; color:var(--label-3); margin-left:8px;"></span>
+        </div>
+        <button class="btn btn-secondary" style="height:28px; padding:0 12px; font-size:12px;" onclick="closeLightbox()">Done</button>
+      </div>
+      <div class="modal-stage">
+        <img id="lbImg" alt="Full resolution evidence frame" />
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" style="height:28px; padding:0 11px; font-size:12px;" onclick="stepLightbox(-1)">&larr; Prev</button>
+        <div class="filmstrip" id="lbFilmstrip"></div>
+        <button class="btn btn-secondary" style="height:28px; padding:0 11px; font-size:12px;" onclick="stepLightbox(1)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benchmark Sheet -->
+  <div class="modal-backdrop" id="benchModal" onclick="if(event.target===this) closeBenchModal()">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:15px; letter-spacing:-0.015em;">23-Clip Jetson Orin Nano Benchmark</strong>
+          <span style="font-size:12px; color:var(--label-3); margin-left:8px;">Rule 02 Honest Evaluation</span>
+        </div>
+        <button class="btn btn-secondary" style="height:28px; padding:0 12px; font-size:12px;" onclick="closeBenchModal()">Done</button>
+      </div>
+      <div style="padding:18px 20px; overflow-y:auto; display:flex; flex-direction:column; gap:18px;" id="benchModalBody">
+        Loading benchmark report...
+      </div>
+    </div>
+  </div>
+
+<script>
+let allClips = [];
+let activeFilter = 'ALL';
+let selectedClip = null;
+let lightboxItems = [];
+let lightboxIdx = 0;
+let cachedBench = null;
+let lastDispatchJson = null;
+
+function shortPhaseLabel(label, idx) {
+  const map = ['Pre', 'Impact', '+1.5s', '+4.5s', '+8.0s'];
+  if (idx >= 0 && idx < map.length) return map[idx];
+  return (label || '').split(' ')[0];
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').innerHTML = isDark
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+}
+
+async function init() {
+  try {
+    const st = await (await fetch('/api/status')).json();
+    const shortBackend = (st.edge_backend || '').replace('-Native', '');
+    document.getElementById('statusCapsule').innerHTML = `
+      <span class="pulse-dot"></span>
+      <span>${shortBackend} &middot; ${st.vlm_ready ? st.vlm_model : 'VLM Offline'}</span>
+    `;
+  } catch (_) {
+    document.getElementById('statusCapsule').innerHTML = `<span>Offline</span>`;
+  }
+
+  allClips = await (await fetch('/api/clips')).json();
+  document.getElementById('clipCount').textContent = allClips.length;
+  renderClipList();
+
+  const b = await (await fetch('/api/benchmark')).json();
+  if (b.available) cachedBench = b.report;
+}
+
+function setFilter(tier, btn) {
+  activeFilter = tier;
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  renderClipList();
+}
+
+function renderClipList() {
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const list = document.getElementById('clipList');
+  const filtered = allClips.filter(c => {
+    const okTier = activeFilter === 'ALL' || c.ground_truth_tier === activeFilter;
+    const okQ = !q || c.clip_id.toLowerCase().includes(q) || c.condition.toLowerCase().includes(q) || (c.notes || '').toLowerCase().includes(q);
+    return okTier && okQ;
+  });
+
+  list.innerHTML = '';
+  if (!filtered.length) {
+    list.innerHTML = '<div style="padding:18px; font-size:12px; color:var(--label-3); text-align:center;">No matching feeds</div>';
+    return;
+  }
+
+  filtered.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'feed-row' + (selectedClip === c.clip_id ? ' active' : '');
+    btn.innerHTML = `
+      <div class="feed-row-top">
+        <span class="feed-id">${c.clip_id}</span>
+        <span class="tier-pill b-${c.ground_truth_tier}">${c.ground_truth_tier.split('_')[0]}</span>
+      </div>
+      <div class="feed-desc">${c.condition.toUpperCase()} &middot; ${c.notes}</div>
+    `;
+    btn.onclick = () => selectClip(c.clip_id, c.notes, c.condition);
+    list.appendChild(btn);
+  });
+}
+
+function selectClip(cid, note, cond) {
+  selectedClip = cid;
+  renderClipList();
+  document.getElementById('activeClipTitle').textContent = cid;
+  document.getElementById('activeClipSub').textContent = `${(cond || 'custom').toUpperCase()} · ${note || 'Custom CCTV Feed'}`;
+  document.getElementById('runBtn').disabled = false;
+  document.getElementById('forceBtn').disabled = false;
+  document.getElementById('replayBtn').disabled = false;
+  replayStream();
+}
+
+function replayStream() {
+  if (!selectedClip) return;
+  document.getElementById('streamBox').innerHTML =
+    `<img src="/stream/${encodeURIComponent(selectedClip)}?t=${Date.now()}" alt="Live TensorRT Feed" />`;
+}
+
+async function runSelected(forceVlm) {
+  if (!selectedClip) return;
+  const btn = document.getElementById('runBtn');
+  const fbtn = document.getElementById('forceBtn');
+  btn.innerHTML = '<span class="spin"></span> Analyzing...';
+  btn.disabled = true;
+  fbtn.disabled = true;
+  try {
+    const resp = await fetch(`/api/analyze/${encodeURIComponent(selectedClip)}?force_vlm=${forceVlm}`, { method: 'POST' });
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 220)}`);
+    }
+    const res = await resp.json();
+    renderResult(res);
+  } catch (err) {
+    console.error('Analyze failed:', err);
+    const vbox = document.getElementById('verdictBox');
+    vbox.className = 'verdict-hero v-P1_CRITICAL';
+    vbox.innerHTML = `
+      <div class="verdict-row">
+        <span class="verdict-title"><span class="verdict-dot"></span>Analysis Error</span>
+        <span class="verdict-tag">Server Error</span>
+      </div>
+      <div class="verdict-meta" style="word-break:break-word;">${String(err.message || err)}</div>
+    `;
+  } finally {
+    btn.textContent = 'Run Edge + VLM';
+    btn.disabled = false;
+    fbtn.disabled = false;
+  }
+}
+
+function renderResult(data) {
+  const tr = data.triage;
+  const ed = data.edge;
+  const dp = data.dispatch;
+  lastDispatchJson = dp;
+
+  const prettyTier = (tr.severity_tier || '').replace('_', ' ');
+  const actionMap = {
+    'DISPATCH_108_ALS_TRAUMA': '108 ALS · 1-CLICK CONFIRM (SIM)',
+    'DISPATCH_108_BLS_POLICE': '108 BLS + POLICE · CONFIRM (SIM)',
+    'POLICE_TRAFFIC_ASSIST_ONLY_NO_108': 'OPERATOR QUEUE · POLICE ASSIST',
+    'SUPPRESS_FALSE_ALARM': 'SUPPRESSED · NORMAL TRAFFIC',
+  };
+  const niceAction = actionMap[tr.recommended_response] || (tr.recommended_response || '').replaceAll('_', ' ');
+  const vbox = document.getElementById('verdictBox');
+  vbox.className = `verdict-hero v-${tr.severity_tier}`;
+  vbox.innerHTML = `
+    <div class="verdict-row">
+      <span class="verdict-title"><span class="verdict-dot"></span>${prettyTier}</span>
+      <span class="verdict-tag">${niceAction}</span>
+    </div>
+    <div class="verdict-meta">
+      Confidence <b>${Math.round((tr.confidence || 0) * 100)}%</b>
+      ${tr.crash_timestamp_s != null ? ` &middot; Impact at <b>t = ${tr.crash_timestamp_s}s</b>` : ' &middot; Normal traffic verified'}
+    </div>
+  `;
+
+  // Ensure right inspector scrolls cleanly to top so Verdict Hero is always fully visible
+  document.getElementById('rightSummary').scrollTop = 0;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="metric-card">
+      <div class="metric-label">Stage 1 Edge</div>
+      <div class="metric-value">${ed.effective_edge_fps} FPS <span class="metric-sub">${ed.mean_infer_ms}ms</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Stage 2 VLM</div>
+      <div class="metric-value">${(tr.vlm_latency_ms / 1000).toFixed(1)}s <span class="metric-sub">Gemini 3.8</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">108 Dispatch (Sim)</div>
+      <div class="metric-value" style="color:${tr.ambulance_dispatch_required ? 'var(--p1-ink)' : (tr.severity_tier === 'P3_MINOR' ? 'var(--p3-ink)' : 'var(--p0-ink)')};">
+        ${tr.ambulance_dispatch_required ? 'Confirm 108' : (tr.severity_tier === 'P3_MINOR' ? 'Operator Queue' : 'No Dispatch')}
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">e-DAR-Aligned Class</div>
+      <div class="metric-value">${tr.edar_accident_type}</div>
+    </div>
+  `;
+
+  document.getElementById('reasoningText').textContent = tr.reasoning || '—';
+  document.getElementById('aftermathVal').textContent =
+    `${(tr.aftermath_status || '').replaceAll('_', ' ')} (${tr.estimated_victims_down} down)`;
+  document.getElementById('gtVal').textContent =
+    `${data.ground_truth_tier.replace('_', ' ')} · Shock ${ed.peak_score}`;
+
+  const hosp = dp.hospital_routing;
+  document.getElementById('hospitalBlock').innerHTML = hosp ? `
+    <div class="list-row"><span class="k">Trauma Facility</span><span class="v">${hosp.name}</span></div>
+    <div class="list-row"><span class="k">Level</span><span class="v">${hosp.trauma_level}</span></div>
+    <div class="list-row"><span class="k">Distance &middot; ETA</span><span class="v" style="color:var(--blue); font-weight:600;">${hosp.distance_km} km &middot; ~${hosp.estimated_ambulance_eta_min} min</span></div>
+    <div class="list-row"><span class="k">Corridor Node</span><span class="v">${dp.camera_node.camera_id}</span></div>
+    <div class="list-row"><span class="k">Location</span><span class="v">${dp.camera_node.location}</span></div>
+    <div class="list-row"><span class="k">PM-JAY Flag (Sim)</span><span class="v" style="color:var(--p0-ink);">Pre-Auth Ready (Simulated)</span></div>
+  ` : `
+    <div class="list-row"><span class="k">108 Queue Status</span><span class="v" style="color:${tr.severity_tier === 'P3_MINOR' ? 'var(--p3-ink)' : 'var(--p0-ink)'};">${tr.severity_tier === 'P3_MINOR' ? 'Operator Review (No Auto-108)' : 'Cleared (Normal Traffic)'}</span></div>
+    <div class="list-row"><span class="k">Action</span><span class="v">${niceAction}</span></div>
+    <div class="list-row"><span class="k">Corridor Node</span><span class="v">${dp.camera_node.camera_id}</span></div>
+    <div class="list-row"><span class="k">Location</span><span class="v">${dp.camera_node.location}</span></div>
+  `;
+
+  document.getElementById('edarJson').textContent = JSON.stringify(dp, null, 2);
+
+  lightboxItems = data.evidence_strip.map((f, idx) => ({
+    short: shortPhaseLabel(f.label, idx),
+    title: f.label,
+    sub: `t = ${f.t}s · ${data.clip_id}`,
+    src: `data:image/jpeg;base64,${f.jpg_b64}`,
+  }));
+
+  document.getElementById('evidenceStrip').innerHTML = data.evidence_strip.map((f, idx) => `
+    <div class="snap-tile" onclick="openLightbox(${idx})" title="Inspect full-screen">
+      <img src="data:image/jpeg;base64,${f.jpg_b64}" alt="${f.label}" />
+      <div class="snap-caption">
+        <span class="ph">${shortPhaseLabel(f.label, idx)}</span>
+        <span class="ts">${f.t}s</span>
+      </div>
+    </div>
+  `).join('');
+
+  if (data.roi_zoom_b64) {
+    lightboxItems.push({
+      short: '2× ROI',
+      title: '2× Impact ROI Comparison (T0 vs T+4.5s Aftermath)',
+      sub: data.clip_id,
+      src: `data:image/jpeg;base64,${data.roi_zoom_b64}`,
+    });
+    document.getElementById('roiWrap').style.display = 'flex';
+    document.getElementById('roiImg').src = 'data:image/jpeg;base64,' + data.roi_zoom_b64;
+  } else {
+    document.getElementById('roiWrap').style.display = 'none';
+  }
+}
+
+function switchRightTab(tab) {
+  document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
+  document.getElementById('tabEdar').classList.toggle('active', tab === 'edar');
+  document.getElementById('rightSummary').style.display = tab === 'summary' ? 'flex' : 'none';
+  document.getElementById('rightEdar').style.display = tab === 'edar' ? 'flex' : 'none';
+}
+
+function copyEdarJson(btn) {
+  navigator.clipboard.writeText(document.getElementById('edarJson').textContent);
+  btn.textContent = 'Copied';
+  setTimeout(() => btn.textContent = 'Copy', 1400);
+}
+
+function downloadEdarJson() {
+  if (!lastDispatchJson) return;
+  const blob = new Blob([JSON.stringify(lastDispatchJson, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${selectedClip || 'incident'}_edar.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* Lightbox with Filmstrip */
+function openLightbox(idx) {
+  if (!lightboxItems.length) return;
+  lightboxIdx = Math.max(0, Math.min(lightboxItems.length - 1, idx));
+  renderLightbox();
+  document.getElementById('lightboxModal').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightboxModal').classList.remove('open'); }
+function stepLightbox(delta) {
+  if (!lightboxItems.length) return;
+  lightboxIdx = (lightboxIdx + delta + lightboxItems.length) % lightboxItems.length;
+  renderLightbox();
+}
+function renderLightbox() {
+  const it = lightboxItems[lightboxIdx];
+  document.getElementById('lbTitle').textContent = it.title;
+  document.getElementById('lbSub').textContent = it.sub;
+  document.getElementById('lbImg').src = it.src;
+  document.getElementById('lbFilmstrip').innerHTML = lightboxItems.map((x, i) => `
+    <button class="film-dot ${i === lightboxIdx ? 'active' : ''}" onclick="openLightbox(${i})">${x.short}</button>
+  `).join('');
+}
+
+/* Benchmark Sheet */
+function pct(v) { return (v * 100).toFixed(1) + '%'; }
+async function openBenchModal() {
+  document.getElementById('benchModal').classList.add('open');
+  const body = document.getElementById('benchModalBody');
+  try {
+    const b = await (await fetch('/api/benchmark?t=' + Date.now())).json();
+    if (b.available) cachedBench = b.report;
+  } catch (_) {}
+
+  if (!cachedBench) {
+    body.innerHTML = '<div style="color:var(--label-3); font-size:13px;">No benchmark report found yet. Run <code>python3 eval_benchmark.py</code> on the Jetson.</div>';
+    return;
+  }
+
+  const rep = cachedBench;
+  const s1 = rep.ablation.stage1_edge_only_crash;
+  const s2 = rep.ablation.stage1_plus_stage2_crash;
+  const amb = rep.ablation.stage1_plus_stage2_ambulance_dispatch;
+  const stratRows = Object.entries(rep.rule02_stratified || {}).map(([k, v]) => `
+    <tr>
+      <td style="text-transform:capitalize; font-weight:600;">${k}</td>
+      <td>${v.count}</td>
+      <td>${pct(v.crash_metrics.recall)}</td>
+      <td>${pct(v.crash_metrics.fpr)}</td>
+      <td>${pct(v.ambulance_metrics.accuracy)}</td>
+    </tr>
+  `).join('');
+
+  body.innerHTML = `
+    <div class="bench-stats">
+      <div class="bench-stat">
+        <div class="metric-label">Jetson Edge Speed</div>
+        <div class="bench-big">${rep.telemetry.effective_edge_fps} FPS</div>
+        <div class="metric-sub">${rep.telemetry.mean_edge_infer_ms} ms/frame</div>
+      </div>
+      <div class="bench-stat">
+        <div class="metric-label">Crash F1 Score</div>
+        <div class="bench-big">${s2.f1.toFixed(3)}</div>
+        <div class="metric-sub">${pct(s2.precision)} Prec &middot; ${pct(s2.recall)} Rec</div>
+      </div>
+      <div class="bench-stat">
+        <div class="metric-label">False Positive Rate</div>
+        <div class="bench-big" style="color:var(--p0-ink);">${pct(s2.fpr)}</div>
+        <div class="metric-sub">6/6 hard negatives cleared</div>
+      </div>
+      <div class="bench-stat">
+        <div class="metric-label">P3 Operator Queue</div>
+        <div class="bench-big">${rep.ablation.p3_walkaway_108_suppression}</div>
+        <div class="metric-sub">Routed to human review (n=3)</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="sec-title" style="margin-bottom:8px;">Ablation: Edge-Only vs Two-Stage Pipeline</h3>
+      <table class="apple-table">
+        <tr><th>Pipeline Stage</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th></tr>
+        <tr><td>Stage 1 Only (TensorRT + Kinematics/Flow)</td><td>${pct(s1.precision)}</td><td>${pct(s1.recall)}</td><td>${s1.f1.toFixed(3)}</td><td>${pct(s1.fpr)}</td></tr>
+        <tr class="hi"><td>Stage 1 + Stage 2 (Crash Verification)</td><td>${pct(s2.precision)}</td><td>${pct(s2.recall)}</td><td>${s2.f1.toFixed(3)}</td><td>${pct(s2.fpr)}</td></tr>
+        <tr><td><b>Stage 1 + Stage 2 (108 Ambulance Triage)</b></td><td><b>${pct(amb.precision)}</b></td><td><b>${pct(amb.recall)}</b></td><td><b>${amb.f1.toFixed(3)}</b></td><td><b>${pct(amb.fpr)}</b></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 class="sec-title" style="margin-bottom:8px;">Stratified Indian CCTV Performance</h3>
+      <table class="apple-table">
+        <tr><th>Condition</th><th>Clips</th><th>Crash Recall</th><th>Crash FPR</th><th>108 Accuracy</th></tr>
+        ${stratRows}
+      </table>
+      <div style="font-size:11.5px; color:var(--label-3); margin-top:8px;">
+        PoC disclosure (n=23, no held-out split): Crash recall 14/17 (Wilson 95% CI: 59.0%–93.8%); FPR 0/6 (95% Clopper-Pearson upper bound: 45.9%); 1 rain crash clip (A13) &amp; 0 rain negatives. VLM: ${rep.vlm_model} (mean ${(rep.telemetry.mean_vlm_latency_ms/1000).toFixed(1)}s). 108/e-DAR/PM-JAY integrations are simulated.
+      </div>
+    </div>
+  `;
+}
+function closeBenchModal() { document.getElementById('benchModal').classList.remove('open'); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeLightbox(); closeBenchModal(); }
+  if (document.getElementById('lightboxModal').classList.contains('open')) {
+    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+  }
+});
+
+document.getElementById('uploadInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await (await fetch('/api/upload', { method: 'POST', body: fd })).json();
+  selectClip(res.clip_id, 'Uploaded custom CCTV clip', 'custom');
+});
+
+init();
+</script>
+</body>
+</html>

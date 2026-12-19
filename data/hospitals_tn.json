@@ -1,0 +1,7 @@
+[
+  {"id":"TN-01","name":"Sri Ramachandra Medical Centre (SRMC) Trauma Unit","corridor":"NH-48 Porur","lat":13.0392,"lon":80.1419,"trauma_level":"Level-1","cashless_pmjay":true,"als_ready":true},
+  {"id":"TN-02","name":"Saveetha Medical College Emergency","corridor":"NH-48 Thandalam","lat":13.0258,"lon":80.0159,"trauma_level":"Level-1","cashless_pmjay":true,"als_ready":true},
+  {"id":"TN-03","name":"Rajiv Gandhi Govt General Hospital (RGGGH)","corridor":"Central Chennai","lat":13.0818,"lon":80.2775,"trauma_level":"Level-1","cashless_pmjay":true,"als_ready":true},
+  {"id":"TN-04","name":"Govt Kilpauk Medical College Hospital","corridor":"NH-48 Ambattur-PH Rd","lat":13.0785,"lon":80.2432,"trauma_level":"Level-1","cashless_pmjay":true,"als_ready":true},
+  {"id":"TN-05","name":"Sriperumbudur Govt Taluk Hospital","corridor":"NH-48 SIPCOT","lat":12.9675,"lon":79.9419,"trauma_level":"Level-2","cashless_pmjay":true,"als_ready":false}
+]

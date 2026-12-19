@@ -1,0 +1,23 @@
+# Secrets & Credentials (NEVER commit)
+gcp-key.json
+.env
+*.pem
+*.key
+
+# Large Compiled Hardware Engines (rebuild via ./build_engine.sh from models/yolo11n.onnx)
+models/*.engine
+models/*.trt
+
+# Python / Virtualenv
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local Archives, Uploads & Scratch Files
+*.zip
+scp
+outputs/uploads/
+.DS_Store
+Thumbs.db

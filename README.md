@@ -135,7 +135,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 git clone https://github.com/vicky0220/coers-golden-hour-edge.git
 cd coers-golden-hour-edge
 python -m venv venv
-. env\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python eval_benchmark.py --cpu --edge-only --clip A19_rural_2w_hero
 python -m uvicorn app:app --host 0.0.0.0 --port 8000

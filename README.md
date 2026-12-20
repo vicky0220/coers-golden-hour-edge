@@ -162,7 +162,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 - *Dataset & Privacy Note:* This PoC processed **only recorded clips (no live government CCTV feeds)** trimmed from publicly available Indian road-accident/traffic collections strictly for non-commercial hackathon evaluation; clip metadata, conditions, and ground-truth labels are documented in [`data/ground_truth.json`](data/ground_truth.json).
 
 ### Itemized PoC Hardware BOM & Physical Safety
-- **Enclosure & Electrical Safety:** The NVIDIA Jetson Orin Nano 8 GB board is fully enclosed inside a **Waveshare aluminum alloy case** with an integrated cooling fan and powered via a **standard external 15W DC adapter** (no exposed PCB inside the enclosure). See [`docs/jetson_hardware.jpg`](docs/jetson_hardware.jpg) for the physical build photo.
+- **Enclosure & Electrical Safety:** The NVIDIA Jetson Orin Nano 8 GB board is fully enclosed inside a **Waveshare aluminum alloy case** with an integrated cooling fan and powered via a **standard external 15W DC adapter** (no exposed PCB inside the enclosure). See [`docs/jetson_hardware.jpeg`](docs/jetson_hardware.jpeg) for the physical build photo.
 
 | Component (Actual PoC Build) | Specification | Indicative Cost (INR) |
 | :--- | :--- | :---: |
@@ -250,7 +250,7 @@ Deploy one GPU hub node inside an NHAI ATMS / State Highway control room alongsi
 - **Pitch Deck — 10 Slides PDF (Google Drive):** https://drive.google.com/file/d/1Q2c90_Jd3IB0as0Z-buan4U7uurzXTAJ/view?usp=sharing
 - **Card 01 Idea Submission PDF (Google Drive):** https://drive.google.com/file/d/1bZFCIrj8py5s_wBYyQntWczMt4fJm_MG/view?usp=sharing
 - **GitHub Repository:** https://github.com/vicky0220/coers-golden-hour-edge
-- **Hardware Build Photo:** [`docs/jetson_hardware.jpg`](docs/jetson_hardware.jpg) *(Jetson Orin Nano 8 GB in enclosed Waveshare aluminum case)*
+- **Hardware Build Photo:** [`docs/jetson_hardware.jpeg`](docs/jetson_hardware.jpeg) *(Jetson Orin Nano 8 GB in enclosed Waveshare aluminum case)*
 
 ---
 
